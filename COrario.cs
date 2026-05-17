@@ -5,232 +5,202 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Classe_orario
+namespace COrario_Form
 {
-    public class COrario
+    
+
+    namespace Classe_orario
     {
-        private int _ore;
-        private int _minuti;
-        private int _secondi;
+        public class COrario
+        {
+            private int _ore;
+            private int _minuti;
+            private int _secondi;
 
-        public COrario()
-        {
-            _ore = 0;
-            _minuti = 0;
-            _secondi = 0;
-        }
-        public COrario(int sectotali)
-        {
-            _ore = sectotali / 3600;
-            sectotali = sectotali - _ore * 3600;
-            _minuti = sectotali / 60;
-            sectotali = sectotali - _minuti * 60;
-            _secondi = sectotali;
-        }
-        public COrario(int secondi, int minuti, int ore)
-        {
+            public void Normalizza()
+            {
+                _minuti = _minuti + (_secondi / 60);
+                _secondi = _secondi % 60;
+                _ore = (_ore + _minuti / 60) % 24;
+                _minuti = _minuti % 60;
+            }
+            public COrario()
+            {
+                _ore = 0;
+                _minuti = 0;
+                _secondi = 0;
+            }
+            public COrario(int sectotali)
+            {
+                _ore = sectotali / 3600;
+                sectotali = sectotali - _ore * 3600;
+                _minuti = sectotali / 60;
+                sectotali = sectotali - _minuti * 60;
+                _secondi = sectotali;
+            }
+            public COrario(int ore, int minuti, int secondi)
+            {
 
-            _minuti += secondi / 60;
-            _secondi = secondi % 60;
-            _ore += minuti / 60;
-            _minuti = minuti % 60;
-            _ore = ore % 24;
-        }
-        public int secondi
-        {
-            get { return _secondi; }
-            set { _secondi = value % 60; ; }
-        }
-        public int minuti
-        {
-            get { return _minuti; }
-            set { _minuti = (value + secondi / 60) % 60; }
-        }
-        public int ore
-        {
-            get { return _ore; }
-            set { _ore = (value + minuti / 60) % 24; }
-        }
-        public static COrario operator +(COrario orario1, COrario orario2)
-        {
-            COrario ris = new COrario();
-            ris.secondi = orario1.secondi + orario2.secondi;
-            ris.minuti = orario1.minuti + orario2.minuti;
-            ris.ore = orario1.ore + orario2.ore;
-            return ris;
-        }
-        public static COrario operator -(COrario orario1, COrario orario2)
-        {
-            COrario ris = new COrario();
-            ris.secondi = orario1.secondi - orario2.secondi;
-            if (ris.secondi < 0)
-            {
-                ris.secondi += 60;
-                ris.minuti--;
+                _minuti += secondi / 60;
+                _secondi = secondi % 60;
+                _ore += minuti / 60;
+                _minuti = minuti % 60;
+                _ore = ore % 24;
             }
-            ris.minuti = orario1.minuti - orario2.minuti;
-            if (ris.minuti < 0)
+            public int secondi
             {
-                ris.minuti += 60;
-                ris.ore--;
+                get { return _secondi; }
+                set { _secondi = value; } 
             }
-            ris.ore = orario1.ore - orario2.ore;
-            return ris;
-        }
-        public static bool operator >>(COrario orario1, COrario orario2)
-        {
-            if (orario1.ore > orario2.ore)
-                return true;
-            else if (orario1.ore < orario2.ore)
+
+            public int minuti
             {
-                return false;                                //orario1.minuti == orario2.minuti && orario1.secondi == orario2.secondi
+                get { return _minuti; }
+                set { _minuti = value; } 
             }
-            else
+
+            public int ore
             {
-                if (orario1.minuti > orario2.minuti)
+                get { return _ore; }
+                set { _ore = value; } 
+            }
+            public static COrario operator +(COrario orario1, COrario orario2)
+            {
+                COrario ris = new COrario();
+                ris.secondi = (orario1.secondi + orario2.secondi) % 60;
+                ris.minuti = (orario1.minuti + orario2.minuti + ris.secondi / 60) % 60;
+                ris.ore = (orario1.ore + orario2.ore + ris.minuti / 60) % 24;
+                return ris;
+            }
+            public static COrario operator -(COrario orario1, COrario orario2)
+            {
+                COrario ris = new COrario();
+                ris.secondi = orario1.secondi - orario2.secondi;
+                int prestitoMinuti = 0;
+                if (ris.secondi < 0)
                 {
-                    return true;
+                    ris.secondi += 60;
+                    prestitoMinuti = 1;
                 }
-                else if (orario1.minuti < orario2.minuti)
+
+                ris.minuti = orario1.minuti - orario2.minuti - prestitoMinuti;
+                int prestitoOre = 0;
+                if (ris.minuti < 0)
+                {
+                    ris.minuti += 60;
+                    prestitoOre = 1;
+                }
+
+                ris.ore = orario1.ore - orario2.ore - prestitoOre;
+
+                return ris;
+            }
+            public static COrario operator *(COrario orario1, int n)
+            {
+                COrario ris = new COrario();
+                ris.secondi = (orario1.secondi * n) % 60;
+                ris.minuti = (orario1.minuti * n + ris.secondi / 60) % 60;
+                ris.ore = (orario1.ore * n + ris.minuti % 60) % 24;
+                return ris;
+            }
+            public static bool operator ==(COrario orario1, COrario orario2)
+            {
+                if (orario1.ore == orario2.ore && orario1.minuti == orario2.minuti && orario1.secondi == orario2.secondi)
+                    return true;
+                else
+                {
+                    return false;
+                }
+            }
+            public static bool operator !=(COrario orario1, COrario orario2)
+            {
+                if (orario1.ore != orario2.ore || orario1.minuti != orario2.minuti || orario1.secondi != orario2.secondi)
+                    return true;
+                else
+                {
+                    return false;
+                }
+            }
+            public static bool operator <<(COrario orario1, COrario orario2)
+            {
+                if (orario1.ore < orario2.ore)
+                    return true;
+                else if (orario1.ore > orario2.ore)
                 {
                     return false;
                 }
                 else
                 {
-                    if (orario1.secondi > orario2.secondi)
+                    if (orario1.minuti < orario2.minuti)
                     {
                         return true;
                     }
-                    else
+                    else if (orario1.minuti > orario2.minuti)
                     {
                         return false;
                     }
+                    else
+                    {
+                        if (orario1.secondi < orario2.secondi)
+                        {
+                            return true;
+                        }
+                        else
+                        {
+                            return false;
+                        }
+                    }
                 }
             }
-        }
-        public static bool operator <<(COrario orario1, COrario orario2)
-        {
-            if (orario1.ore < orario2.ore)
-                return true;
-            else if (orario1.ore > orario2.ore)
+            public static bool operator >>(COrario orario1, COrario orario2)
             {
-                return false;                                //orario1.minuti == orario2.minuti && orario1.secondi == orario2.secondi
-            }
-            else
-            {
-                if (orario1.minuti < orario2.minuti)
-                {
+                if (orario1.ore > orario2.ore)
                     return true;
-                }
-                else if (orario1.minuti > orario2.minuti)
+                else if (orario1.ore < orario2.ore)
                 {
-                    return false;
+                    return false;                                //orario1.minuti == orario2.minuti && orario1.secondi == orario2.secondi
                 }
                 else
                 {
-                    if (orario1.secondi < orario2.secondi)
+                    if (orario1.minuti > orario2.minuti)
                     {
                         return true;
                     }
-                    else
+                    else if (orario1.minuti < orario2.minuti)
                     {
                         return false;
                     }
-                }
-            }
-        }
-        public static COrario operator *(COrario orario1, int n)
-        {
-            COrario ris = new COrario();
-            ris.secondi = (orario1.secondi * n) % 60;
-            ris.minuti = (orario1.minuti * n + ris.secondi / 60) % 60;
-            ris.ore = (orario1.ore * n + ris.minuti % 60) % 24;
-            return ris;
-        }
-        public static bool operator ==(COrario orario1, COrario orario2)
-        {
-            if (orario1.ore == orario2.ore && orario1.minuti == orario2.minuti && orario1.secondi == orario2.secondi)
-                return true;
-            else
-            {
-                return false;
-            }
-        }
-        public static bool operator !=(COrario orario1, COrario orario2)
-        {
-            if (orario1.ore != orario2.ore || orario1.minuti != orario2.minuti || orario1.secondi != orario2.secondi)
-                return true;
-            else
-            {
-                return false;
-            }
-        }
-
-        public void Normalizza()
-        {
-            this.secondi = _secondi % 60;
-            this.minuti = (_minuti + _secondi / 60) % 60;
-            this.ore = (_ore + _minuti / 60) % 24;
-        }
-        public override string ToString()
-        {
-            string ris = "";
-            ris += this.ore.ToString() + ": " + this.minuti.ToString() + ": " + this.secondi.ToString();
-            return ris;
-        }
-        public int ToSecondi()
-        {
-            this.secondi += this.minuti * 60 + this.ore * 3600;
-            return this.secondi;
-        }
-        public COrario Aggiungi(int sec)
-        {
-            this.secondi += sec; // Deve esserci il +=
-            this.Normalizza();    // Deve chiamare la normalizzazione
-            return this;
-        }
-
-        public COrario Aggiungi(int o, int min, int sec)
-        {
-            this.secondi += sec;
-            this.minuti += min;
-            this.ore += o;
-            this.Normalizza();
-            return this;
-        }
-        static COrario Confronta(COrario orario1, COrario orario2)
-        {
-            if (orario1.ore > orario2.ore)
-                return orario1;
-            else if (orario1.ore < orario2.ore)
-            {
-                return orario2;                                //orario1.minuti == orario2.minuti && orario1.secondi == orario2.secondi
-            }
-            else
-            {
-                if (orario1.minuti > orario2.minuti)
-                {
-                    return orario1;
-                }
-                else if (orario1.minuti < orario2.minuti)
-                {
-                    return orario2;
-                }
-                else
-                {
-                    if (orario1.secondi > orario2.secondi)
-                    {
-                        return orario1;
-                    }
                     else
                     {
-                        return orario2;
+                        if (orario1.secondi > orario2.secondi)
+                        {
+                            return true;
+                        }
+                        else
+                        {
+                            return false;
+                        }
                     }
                 }
             }
+            public override string ToString()
+            {
+                string ris = "";
+                ris += "Orario:  " + this.ore.ToString() + ": " + this.minuti.ToString() + ": " + this.secondi.ToString();
+                return ris;
+            }
+            public int ToSecondi()
+            {
+                int ris = 0;
+                ris += this.secondi + this.minuti * 60 + this.ore * 3600;
+                return ris;
+            }
+            
         }
-
     }
+
+
+
 
 
 }

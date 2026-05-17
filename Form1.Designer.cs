@@ -1,4 +1,4 @@
-﻿namespace COrarioForm
+﻿namespace COrario_Form
 {
     partial class Form1
     {
@@ -30,92 +30,173 @@
         {
             components = new System.ComponentModel.Container();
             Imposta = new Button();
-            label1 = new Label();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
-            textBox3 = new TextBox();
-            button2 = new Button();
-            button3 = new Button();
+            Ore = new TextBox();
+            Minuti = new TextBox();
+            Secondi = new TextBox();
+            Orario_Finale = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
+            Azzera = new Button();
+            Ore2 = new TextBox();
+            Minuti2 = new TextBox();
+            Secondi2 = new TextBox();
+            Somma = new Button();
+            Sottrazione = new Button();
+            Prodotto = new Button();
+            Risultato = new Label();
+            Intero1 = new TextBox();
+            Maggiore = new Button();
             SuspendLayout();
             // 
             // Imposta
             // 
-            Imposta.Location = new Point(340, 133);
+            Imposta.Location = new Point(352, 193);
             Imposta.Name = "Imposta";
-            Imposta.Size = new Size(75, 23);
+            Imposta.Size = new Size(94, 29);
             Imposta.TabIndex = 0;
             Imposta.Text = "Imposta";
             Imposta.UseVisualStyleBackColor = true;
             Imposta.Click += Imposta_Click;
             // 
-            // label1
+            // Ore
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(21, 92);
-            label1.Name = "label1";
-            label1.Size = new Size(38, 15);
-            label1.TabIndex = 1;
-            label1.Text = "label1";
+            Ore.Location = new Point(102, 126);
+            Ore.Name = "Ore";
+            Ore.Size = new Size(105, 27);
+            Ore.TabIndex = 1;
             // 
-            // textBox1
+            // Minuti
             // 
-            textBox1.Location = new Point(134, 23);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(140, 23);
-            textBox1.TabIndex = 2;
+            Minuti.Location = new Point(332, 126);
+            Minuti.Name = "Minuti";
+            Minuti.Size = new Size(128, 27);
+            Minuti.TabIndex = 2;
             // 
-            // textBox2
+            // Secondi
             // 
-            textBox2.Location = new Point(319, 23);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(140, 23);
-            textBox2.TabIndex = 3;
+            Secondi.Location = new Point(595, 126);
+            Secondi.Name = "Secondi";
+            Secondi.Size = new Size(135, 27);
+            Secondi.TabIndex = 3;
             // 
-            // textBox3
+            // Orario_Finale
             // 
-            textBox3.Location = new Point(508, 23);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(140, 23);
-            textBox3.TabIndex = 4;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(508, 133);
-            button2.Name = "button2";
-            button2.Size = new Size(75, 23);
-            button2.TabIndex = 5;
-            button2.Text = "Riavvia";
-            button2.UseVisualStyleBackColor = true;
-            // 
-            // button3
-            // 
-            button3.Location = new Point(166, 133);
-            button3.Name = "button3";
-            button3.Size = new Size(75, 23);
-            button3.TabIndex = 6;
-            button3.Text = "Azzera";
-            button3.UseVisualStyleBackColor = true;
-            button3.Click += button3_Click;
+            Orario_Finale.Font = new Font("Segoe UI", 28.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Orario_Finale.Location = new Point(152, 7);
+            Orario_Finale.Name = "Orario_Finale";
+            Orario_Finale.Size = new Size(500, 100);
+            Orario_Finale.TabIndex = 4;
+            Orario_Finale.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // timer1
             // 
             timer1.Tick += timer1_Tick;
             // 
+            // Azzera
+            // 
+            Azzera.Location = new Point(152, 193);
+            Azzera.Name = "Azzera";
+            Azzera.Size = new Size(94, 29);
+            Azzera.TabIndex = 5;
+            Azzera.Text = "Azzera";
+            Azzera.UseVisualStyleBackColor = true;
+            Azzera.Click += Azzera_Click;
+            // 
+            // Ore2
+            // 
+            Ore2.Location = new Point(102, 261);
+            Ore2.Name = "Ore2";
+            Ore2.Size = new Size(105, 27);
+            Ore2.TabIndex = 6;
+            // 
+            // Minuti2
+            // 
+            Minuti2.Location = new Point(332, 261);
+            Minuti2.Name = "Minuti2";
+            Minuti2.Size = new Size(128, 27);
+            Minuti2.TabIndex = 7;
+            // 
+            // Secondi2
+            // 
+            Secondi2.Location = new Point(595, 261);
+            Secondi2.Name = "Secondi2";
+            Secondi2.Size = new Size(135, 27);
+            Secondi2.TabIndex = 8;
+            // 
+            // Somma
+            // 
+            Somma.Location = new Point(102, 337);
+            Somma.Name = "Somma";
+            Somma.Size = new Size(94, 29);
+            Somma.TabIndex = 9;
+            Somma.Text = "+";
+            Somma.UseVisualStyleBackColor = true;
+            Somma.Click += Somma_Click;
+            // 
+            // Sottrazione
+            // 
+            Sottrazione.Location = new Point(352, 337);
+            Sottrazione.Name = "Sottrazione";
+            Sottrazione.Size = new Size(94, 29);
+            Sottrazione.TabIndex = 10;
+            Sottrazione.Text = "-";
+            Sottrazione.UseVisualStyleBackColor = true;
+            // 
+            // Prodotto
+            // 
+            Prodotto.Location = new Point(617, 337);
+            Prodotto.Name = "Prodotto";
+            Prodotto.Size = new Size(94, 29);
+            Prodotto.TabIndex = 11;
+            Prodotto.Text = "*";
+            Prodotto.UseVisualStyleBackColor = true;
+            // 
+            // Risultato
+            // 
+            Risultato.Location = new Point(102, 391);
+            Risultato.Name = "Risultato";
+            Risultato.Size = new Size(500, 50);
+            Risultato.TabIndex = 12;
+            // 
+            // Intero1
+            // 
+            Intero1.Location = new Point(641, 391);
+            Intero1.Name = "Intero1";
+            Intero1.Size = new Size(135, 27);
+            Intero1.TabIndex = 13;
+            // 
+            // Maggiore
+            // 
+            Maggiore.Location = new Point(482, 337);
+            Maggiore.Name = "Maggiore";
+            Maggiore.Size = new Size(94, 29);
+            Maggiore.TabIndex = 14;
+            Maggiore.Text = "Maggiore";
+            Maggiore.UseVisualStyleBackColor = true;
+            Maggiore.Click += Maggiore_Click;
+            // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(button3);
-            Controls.Add(button2);
-            Controls.Add(textBox3);
-            Controls.Add(textBox2);
-            Controls.Add(textBox1);
-            Controls.Add(label1);
+            Controls.Add(Maggiore);
+            Controls.Add(Intero1);
+            Controls.Add(Risultato);
+            Controls.Add(Prodotto);
+            Controls.Add(Sottrazione);
+            Controls.Add(Somma);
+            Controls.Add(Secondi2);
+            Controls.Add(Minuti2);
+            Controls.Add(Ore2);
+            Controls.Add(Azzera);
+            Controls.Add(Orario_Finale);
+            Controls.Add(Secondi);
+            Controls.Add(Minuti);
+            Controls.Add(Ore);
             Controls.Add(Imposta);
             Name = "Form1";
             Text = "Form1";
+            Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -123,12 +204,20 @@
         #endregion
 
         private Button Imposta;
-        private Label label1;
-        private TextBox textBox1;
-        private TextBox textBox2;
-        private TextBox textBox3;
-        private Button button2;
-        private Button button3;
+        private TextBox Ore;
+        private TextBox Minuti;
+        private TextBox Secondi;
+        private Label Orario_Finale;
         private System.Windows.Forms.Timer timer1;
+        private Button Azzera;
+        private TextBox Ore2;
+        private TextBox Minuti2;
+        private TextBox Secondi2;
+        private Button Somma;
+        private Button Sottrazione;
+        private Button Prodotto;
+        private Label Risultato;
+        private TextBox Intero1;
+        private Button Maggiore;
     }
 }

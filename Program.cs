@@ -1,4 +1,4 @@
-namespace COrarioForm
+namespace COrario_Form
 {
     internal static class Program
     {

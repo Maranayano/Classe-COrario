@@ -1,0 +1,16 @@
+C:\Users\MIO\source\repos\COrario_Form\bin\Debug\net10.0-windows\COrario_Form.exe
+C:\Users\MIO\source\repos\COrario_Form\bin\Debug\net10.0-windows\COrario_Form.deps.json
+C:\Users\MIO\source\repos\COrario_Form\bin\Debug\net10.0-windows\COrario_Form.runtimeconfig.json
+C:\Users\MIO\source\repos\COrario_Form\bin\Debug\net10.0-windows\COrario_Form.dll
+C:\Users\MIO\source\repos\COrario_Form\bin\Debug\net10.0-windows\COrario_Form.pdb
+C:\Users\MIO\source\repos\COrario_Form\obj\Debug\net10.0-windows\COrario_Form.Form1.resources
+C:\Users\MIO\source\repos\COrario_Form\obj\Debug\net10.0-windows\COrario_Form.csproj.GenerateResource.cache
+C:\Users\MIO\source\repos\COrario_Form\obj\Debug\net10.0-windows\COrario_Form.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\MIO\source\repos\COrario_Form\obj\Debug\net10.0-windows\COrario_Form.AssemblyInfoInputs.cache
+C:\Users\MIO\source\repos\COrario_Form\obj\Debug\net10.0-windows\COrario_Form.AssemblyInfo.cs
+C:\Users\MIO\source\repos\COrario_Form\obj\Debug\net10.0-windows\COrario_Form.csproj.CoreCompileInputs.cache
+C:\Users\MIO\source\repos\COrario_Form\obj\Debug\net10.0-windows\COrario_Form.dll
+C:\Users\MIO\source\repos\COrario_Form\obj\Debug\net10.0-windows\refint\COrario_Form.dll
+C:\Users\MIO\source\repos\COrario_Form\obj\Debug\net10.0-windows\COrario_Form.pdb
+C:\Users\MIO\source\repos\COrario_Form\obj\Debug\net10.0-windows\COrario_Form.genruntimeconfig.cache
+C:\Users\MIO\source\repos\COrario_Form\obj\Debug\net10.0-windows\ref\COrario_Form.dll
